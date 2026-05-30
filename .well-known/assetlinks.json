@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.netlify.cotizacion_calculadora.twa",
+        "sha256_cert_fingerprints": ["BC:93:8D:E1:67:7A:86:86:B9:14:37:28:2D:04:62:8A:7D:02:23:9A:9F:4E:16:39:85:45:E1:78:DD:CE:E1:7D"]
+      }
+    }]

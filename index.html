@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Cotización Cortinas</title>
+<meta name="theme-color" content="#1a1a1a">
+<link rel="manifest" href="/manifest.json">
+<style>
+@font-face { font-family: "Cormorant Garamond"; src: url("CormorantGaramond-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Cormorant Garamond"; src: url("CormorantGaramond-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Cormorant Garamond"; src: url("CormorantGaramond-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "DM Sans"; src: url("dm-sans-v17-latin-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "DM Sans"; src: url("dm-sans-v17-latin-500.woff2") format("woff2"); font-weight: 500; font-style: normal; }
+</style>
+<style>
+:root {
+  --bg: #1a1a1a;
+  --card: #242424;
+  --card2: #2c2c2c;
+  --border: rgba(255,255,255,0.08);
+  --gold: #c8a96e;
+  --gold-dim: rgba(200,169,110,0.15);
+  --text: #e8e0d5;
+  --text-dim: rgba(232,224,213,0.5);
+  --text-muted: rgba(232,224,213,0.3);
+  --blue: #6bb5d6;
+  --red: #d47a6b;
+  --green: #7ab87a;
+  --input-bg: #1e1e1e;
+  --tab-active: #c8a96e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  scrollbar-width: none;
+  padding: 0 4px;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 0 0 auto;
+  padding: 16px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-dim);
+  cursor: pointer;
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.tab.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+  font-weight: 600;
+}
+.tab:hover:not(.active) { color: var(--text); }
+
+/* SECTIONS */
+.section { display: none; padding: 20px 16px; }
+.section.active { display: block; }
+
+/* CARDS */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+}
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--text);
+  margin-bottom: 18px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+/* MEDIDAS GRID */
+.medidas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.medida-field label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-dim);
+  font-weight: 400;
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+.medida-field input {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+.medida-field input:focus { border-color: var(--gold); }
+.medida-field input::placeholder { color: var(--text-muted); }
+
+/* TELA SELECT */
+.tela-wrap {
+  position: relative;
+  margin-bottom: 4px;
+}
+.tela-label {
+  position: absolute;
+  top: -8px;
+  left: 14px;
+  background: var(--card);
+  padding: 0 6px;
+  font-size: 11px;
+  color: var(--text-dim);
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  z-index: 1;
+  letter-spacing: 0.5px;
+}
+.tela-wrap select {
+  width: 100%;
+  padding: 14px 40px 14px 16px;
+  background: var(--input-bg);
+  border: 1.5px solid var(--gold);
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.tela-arrow {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  font-size: 16px;
+  pointer-events: none;
+}
+
+/* RESULT BLOCKS */
+.result-block {
+  background: var(--card2);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+}
+.result-block-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.result-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.result-col-header {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  padding: 0 4px;
+}
+.result-col-header.blue { color: var(--blue); }
+.result-col-header.red { color: var(--red); }
+.result-big {
+  font-size: 30px;
+  font-weight: 600;
+  padding: 4px;
+  letter-spacing: -0.5px;
+}
+.result-big.blue { color: var(--blue); }
+.result-big.red { color: var(--red); }
+.result-divider { height: 1px; background: var(--border); margin: 14px 0; }
+
+/* DETAIL ROWS */
+.det-rows { margin-top: 4px; }
+.det-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 9px 4px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 13px;
+}
+.det-row:last-child { border-bottom: none; }
+.det-label {
+  color: var(--text-dim);
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+}
+.det-val { text-align: right; color: var(--text); font-weight: 500; font-size: 13px; }
+.det-val.right2 { /* two values side by side */ }
+.det-row-2col .det-val { }
+.det-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.det-total-label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text);
+}
+.det-total-val {
+  font-size: 17px;
+  font-weight: 700;
+  text-align: right;
+}
+.det-total-val.blue { color: var(--blue); }
+.det-total-val.red { color: var(--red); }
+
+/* Two-column detail layout */
+.two-col-det .det-row {
+  grid-template-columns: minmax(80px,1fr) 1fr 1fr;
+}
+.two-col-det .det-val { text-align: right; }
+.two-col-det .col-head {
+  display: grid;
+  grid-template-columns: minmax(80px,1fr) 1fr 1fr;
+  padding: 4px 4px 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.two-col-det .col-head span:nth-child(2) { text-align: right; color: var(--blue); }
+.two-col-det .col-head span:nth-child(3) { text-align: right; color: var(--red); }
+.two-col-det .det-row .det-label { color: var(--text-dim); font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 14px; }
+.two-col-det .det-totals {
+  grid-template-columns: minmax(80px,1fr) 1fr 1fr;
+}
+.two-col-det .det-totals .det-total-label { font-size: 13px; font-weight: 700; }
+
+/* EDIT ROWS */
+.edit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  gap: 12px;
+}
+.edit-row:last-child { border-bottom: none; }
+.edit-label { font-size: 14px; color: var(--text-dim); flex: 1; }
+.edit-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-width: 100px;
+  transition: border-color 0.2s;
+}
+.edit-input-wrap:focus-within { border-color: var(--gold); }
+.edit-sym { font-size: 12px; color: var(--gold); font-weight: 600; }
+.edit-val {
+  border: none;
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  width: 65px;
+  outline: none;
+  text-align: right;
+}
+
+/* SAVE BUTTON */
+.save-btn {
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px;
+  background: var(--gold);
+  color: #1a1a1a;
+  border: none;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: opacity 0.2s;
+}
+.save-btn:active { opacity: 0.8; }
+.saved-msg {
+  text-align: center;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 10px;
+  display: none;
+}
+
+/* SECTION NOTE */
+.section-note {
+  font-size: 12px;
+  color: var(--text-dim);
+  background: rgba(200,169,110,0.08);
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  border-left: 2px solid var(--gold);
+}
+
+/* CALCULADORA */
+.calc-card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+}
+.calc-card h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--text);
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+.calc-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.calc-row label {
+  font-size: 13px;
+  color: var(--text-dim);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.calc-row input, .calc-out {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+  width: 100%;
+  border: none;
+  outline: none;
+  font-family: 'DM Sans', sans-serif;
+}
+.calc-in { background: var(--input-bg); color: var(--text); border: 1px solid var(--border); }
+.calc-in:focus { border-color: var(--gold); }
+.calc-out-blue { background: rgba(107,181,214,0.15); color: var(--blue); border: 1px solid rgba(107,181,214,0.2); }
+.calc-out-green { background: rgba(122,184,122,0.15); color: var(--green); border: 1px solid rgba(122,184,122,0.2); }
+.calc-empty { background: transparent; border: none; }
+
+/* BLOQUEO */
+.bloqueo-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: #1a1a1a; z-index: 10000;
+  display: flex; justify-content: center; align-items: center;
+}
+.bloqueo-card {
+  background: var(--card);
+  padding: 32px 28px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  text-align: center;
+  max-width: 300px;
+  width: 90%;
+}
+.bloqueo-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  color: var(--gold);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.bloqueo-card p {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-bottom: 20px;
+}
+.bloqueo-card input {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text);
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 16px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+}
+.bloqueo-card input:focus { border-color: var(--gold); }
+.bloqueo-card button {
+  width: 100%;
+  padding: 13px;
+  background: var(--gold);
+  color: #1a1a1a;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: opacity 0.2s;
+}
+.bloqueo-card button:active { opacity: 0.8; }
+.error-msg { color: #e06060 !important; margin-top: 12px; font-size: 12px !important; display: none; }
+</style>
+</head>
+<body>
+
+<!-- BLOQUEO -->
+<div id="pantalla-bloqueo" class="bloqueo-overlay">
+  <div class="bloqueo-card">
+    <h3>Acceso Restringido</h3>
+    <p>Introduce la clave para continuar</p>
+    <input type="password" id="input-password" placeholder="Contraseña">
+    <button onclick="verificarClave()">Ingresar</button>
+    <p id="error-password" class="error-msg">Clave incorrecta. Intenta de nuevo.</p>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" onclick="showTab('cotizador',this)">Cotizador</button>
+  <button class="tab" onclick="showTab('telas',this)">Telas</button>
+  <button class="tab" onclick="showTab('accesorios',this)">Accesorios</button>
+  <button class="tab" onclick="showTab('extras',this)">Extras</button>
+  <button class="tab" onclick="showTab('calculadora',this)">Calculadora</button>
+</div>
+
+<!-- ═══════════ COTIZADOR ═══════════ -->
+<div id="cotizador" class="section active">
+  <div class="card">
+    <div class="card-title">Medidas Base</div>
+
+    <div class="medidas-grid">
+      <div class="medida-field">
+        <label>Ancho (m)</label>
+        <input type="number" id="ancho" placeholder="Ancho (m)" min="0.5" max="10" step="0.1" oninput="calcularExcel()">
+      </div>
+      <div class="medida-field">
+        <label>Alto (m)</label>
+        <input type="number" id="alto" placeholder="Alto (m)" min="0.5" max="10" step="0.1" oninput="calcularExcel()">
+      </div>
+    </div>
+
+    <div class="tela-wrap">
+      <span class="tela-label">Tipo de tela</span>
+      <select id="tela_sel" onchange="calcularExcel()"></select>
+      <span class="tela-arrow">▾</span>
+    </div>
+  </div>
+
+  <!-- SOLO CORTINA -->
+  <div class="result-block">
+    <div class="result-block-title">Solo Cortina</div>
+    <div class="result-cols">
+      <div>
+        <div class="result-col-header blue">Para Riel</div>
+        <div class="result-big blue" id="sc-riel">S/ 0.00</div>
+      </div>
+      <div>
+        <div class="result-col-header red">Para Tubo</div>
+        <div class="result-big red" id="sc-tubo">S/ 0.00</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CON ACCESORIOS -->
+  <div class="result-block">
+    <div class="result-block-title">Con Accesorios</div>
+    <div class="two-col-det">
+      <div class="col-head"><span></span><span>Riel</span><span>Tubo</span></div>
+      <div class="det-rows">
+        <div class="det-row">
+          <span class="det-label">Cortina:</span>
+          <span class="det-val" id="det-cortina-riel">S/ 0.00</span>
+          <span class="det-val" id="det-cortina-tubo">S/ 0.00</span>
+        </div>
+        <div class="det-row">
+          <span class="det-label">Barra:</span>
+          <span class="det-val" id="det-riel">S/ 0.00</span>
+          <span class="det-val" id="det-tubo">S/ 0.00</span>
+        </div>
+        <div class="det-row">
+          <span class="det-label">Soportes:</span>
+          <span class="det-val" id="det-soporte-riel">S/ 0.00</span>
+          <span class="det-val" id="det-soportes">S/ 0.00</span>
+        </div>
+        <div class="det-row">
+          <span class="det-label">Terminales:</span>
+          <span class="det-val">—</span>
+          <span class="det-val" id="det-terminales">S/ 0.00</span>
+        </div>
+      </div>
+      <div class="det-totals">
+        <span class="det-total-label">TOTAL:</span>
+        <span class="det-total-val blue" id="det-total-riel">S/ 0.00</span>
+        <span class="det-total-val red" id="det-total-tubo">S/ 0.00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CON INSTALACIÓN -->
+  <div class="result-block">
+    <div class="result-block-title">Con Instalación</div>
+    <div class="two-col-det">
+      <div class="col-head"><span></span><span>Riel</span><span>Tubo</span></div>
+      <div class="det-rows">
+        <div class="det-row">
+          <span class="det-label">Mano obra:</span>
+          <span class="det-val" id="inst-mano-riel">S/ 0.00</span>
+          <span class="det-val" id="inst-mano-tubo">S/ 0.00</span>
+        </div>
+        <div class="det-row">
+          <span class="det-label">Pasaje:</span>
+          <span class="det-val" id="inst-pasaje-riel">S/ 0.00</span>
+          <span class="det-val" id="inst-pasaje-tubo">S/ 0.00</span>
+        </div>
+      </div>
+      <div class="det-totals">
+        <span class="det-total-label">TOTAL:</span>
+        <span class="det-total-val blue" id="inst-total-riel">S/ 0.00</span>
+        <span class="det-total-val red" id="inst-total-tubo">S/ 0.00</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ TELAS ═══════════ -->
+<div id="telas" class="section">
+  <div class="section-note">Modifica los precios aquí. Se aplicarán al cotizador al guardar.</div>
+  <div class="card">
+    <div class="card-title">Telas Doble Ancho</div>
+    <div id="telas-doble-edit"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Telas Metro y Medio</div>
+    <div id="telas-medio-edit"></div>
+  </div>
+  <button class="save-btn" onclick="guardarTelas()">Guardar Cambios</button>
+  <div class="saved-msg" id="telas-saved">✓ Precios actualizados</div>
+</div>
+
+<!-- ═══════════ ACCESORIOS ═══════════ -->
+<div id="accesorios" class="section">
+  <div class="section-note">Costos por metro de barras y soportes base.</div>
+  <div class="card">
+    <div class="card-title">Soportes y Barras</div>
+    <div id="accs-edit"></div>
+    <button class="save-btn" onclick="guardarAccs()">Guardar Cambios</button>
+    <div class="saved-msg" id="accs-saved">✓ Guardado</div>
+  </div>
+</div>
+
+<!-- ═══════════ EXTRAS ═══════════ -->
+<div id="extras" class="section">
+  <div class="card">
+    <div class="card-title">Costos Adicionales</div>
+    <div class="edit-row">
+      <span class="edit-label">Pasaje / Movilidad</span>
+      <div class="edit-input-wrap">
+        <span class="edit-sym">S/</span>
+        <input class="edit-val" type="number" min="0" step="1" id="extra-pasaje" value="10" oninput="calcularExcel()">
+      </div>
+    </div>
+    <div class="edit-row">
+      <span class="edit-label">Mano Obra Inst. Riel</span>
+      <div class="edit-input-wrap">
+        <span class="edit-sym">S/</span>
+        <input class="edit-val" type="number" min="0" step="1" id="extra-inst-riel" value="10" oninput="calcularExcel()">
+      </div>
+    </div>
+    <div class="edit-row">
+      <span class="edit-label">Mano Obra Inst. Tubo</span>
+      <div class="edit-input-wrap">
+        <span class="edit-sym">S/</span>
+        <input class="edit-val" type="number" min="0" step="1" id="extra-inst-tubo" value="20" oninput="calcularExcel()">
+      </div>
+    </div>
+    <button class="save-btn" onclick="guardarExtras()">Guardar Extras</button>
+    <div class="saved-msg" id="extras-saved">✓ Guardado</div>
+  </div>
+</div>
+
+<!-- ═══════════ CALCULADORA ═══════════ -->
+<div id="calculadora" class="section">
+  <div class="calc-card">
+    <h2>Abierto</h2>
+    <div class="calc-row">
+      <label>Medida</label>
+      <input class="calc-in" id="medidaA" type="number" value="180">
+      <div class="calc-out calc-empty"></div>
+    </div>
+    <div class="calc-row">
+      <label>Tela</label>
+      <input class="calc-in" id="telaA" type="number" value="208">
+      <div class="calc-out calc-empty"></div>
+    </div>
+    <div class="calc-row">
+      <label>Pliegue</label>
+      <input class="calc-in" id="pliegueA" type="number" value="9">
+      <div class="calc-out calc-out-blue" id="resPliegueA">12.0</div>
+    </div>
+    <div class="calc-row">
+      <label>Espacio</label>
+      <input class="calc-in" id="espacioA" type="number" value="8">
+      <div class="calc-out calc-out-green" id="resEspacioA">10.0</div>
+    </div>
+  </div>
+
+  <div class="calc-card">
+    <h2>1 Lado</h2>
+    <div class="calc-row">
+      <label>Medida</label>
+      <input class="calc-in" id="medidaB1" type="number" value="180">
+      <input class="calc-in" id="medidaB2" type="number" value="5">
+    </div>
+    <div class="calc-row">
+      <label>Tela</label>
+      <input class="calc-in" id="telaB" type="number" value="430">
+      <div class="calc-out calc-empty"></div>
+    </div>
+    <div class="calc-row">
+      <label>Pliegue</label>
+      <input class="calc-in" id="pliegueB" type="number" value="18">
+      <div class="calc-out calc-out-blue" id="resPliegueB">13.6</div>
+    </div>
+    <div class="calc-row">
+      <label>Espacio</label>
+      <input class="calc-in" id="espacioB" type="number" value="17">
+      <div class="calc-out calc-out-green" id="resEspacioB">9.7</div>
+    </div>
+  </div>
+</div>
+
+<script>
+let telas = [
+  { key:'blackout',  nombre:'Black Out',      precio:45, tipo:'doble' },
+  { key:'jackard_e', nombre:'Jackard Estampado',    precio:25, tipo:'doble' },
+  { key:'jackard_r', nombre:'Jackard Rústico',    precio:25, tipo:'doble' },
+  { key:'jackard',   nombre:'Jackard',        precio:23, tipo:'doble' },
+  { key:'tull_b',    nombre:'Tull Bordado',   precio:25, tipo:'doble' },
+  { key:'tull_l',    nombre:'Tull Líneas',    precio:23, tipo:'doble' },
+  { key:'tull_r',    nombre:'Tull Rústico',   precio:20, tipo:'doble' },
+  { key:'borlon',    nombre:'Borlon (1.5m)',  precio:12, tipo:'medio' },
+  { key:'napoles',   nombre:'Napoles (1.5m)', precio:9,  tipo:'medio' }
+];
+let accs = [
+  { key:'riel_m',       nombre:'Riel (S/ por Metro)',          precio:12.00 },
+  { key:'tubo_m',       nombre:'Tubo o Barra (S/ por Metro)',  precio:15.00 },
+  { key:'soporte_riel', nombre:'Soporte de Riel (juego)',      precio:5 },
+  { key:'soporte_tubo', nombre:'Soporte de Tubo (c/u)',        precio:7.50 },
+  { key:'terminal',     nombre:'Terminales (par)',             precio:15 },
+  { key:'argolla',      nombre:'Argollas (c/u)',               precio:1.5 }
+];
+
+function fmt(n){ return 'S/ '+n.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function getAcc(key){ return accs.find(a=>a.key===key)?.precio||0; }
+
+function showTab(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(el) el.classList.add('active');
+}
+
+function panosRiel(a){
+  if(a<=0.70)return 1; if(a<=1.50)return 2; if(a<=2.20)return 3;
+  if(a<=3.00)return 4; if(a<=3.50)return 5; if(a<=4.20)return 6; return 7;
+}
+
+function renderTelaSel(){
+  const sel=document.getElementById('tela_sel'); if(!sel)return;
+  const cur=sel.value;
+  sel.innerHTML=`
+    <optgroup label="Telas Doble Ancho">${telas.filter(t=>t.tipo==='doble').map(t=>`<option value="${t.key}">${t.nombre}</option>`).join('')}</optgroup>
+    <optgroup label="Telas Metro y Medio">${telas.filter(t=>t.tipo==='medio').map(t=>`<option value="${t.key}">${t.nombre}</option>`).join('')}</optgroup>`;
+  if(cur) sel.value=cur;
+}
+
+function renderTelasEdit(){
+  document.getElementById('telas-doble-edit').innerHTML=telas.map((t,i)=>t.tipo==='doble'?`<div class="edit-row"><span class="edit-label">${t.nombre}</span><div class="edit-input-wrap"><span class="edit-sym">S/</span><input class="edit-val" type="number" min="0" step="0.5" value="${t.precio}" data-ti="${i}"></div></div>`:'').join('');
+  document.getElementById('telas-medio-edit').innerHTML=telas.map((t,i)=>t.tipo==='medio'?`<div class="edit-row"><span class="edit-label">${t.nombre}</span><div class="edit-input-wrap"><span class="edit-sym">S/</span><input class="edit-val" type="number" min="0" step="0.5" value="${t.precio}" data-ti="${i}"></div></div>`:'').join('');
+}
+
+function renderAccsEdit(){
+  document.getElementById('accs-edit').innerHTML=accs.map((a,i)=>`<div class="edit-row"><span class="edit-label">${a.nombre}</span><div class="edit-input-wrap"><span class="edit-sym">S/</span><input class="edit-val" type="number" min="0" step="0.1" value="${a.precio}" data-ai="${i}"></div></div>`).join('');
+}
+
+function guardarTelas(){
+  document.querySelectorAll('#telas input.edit-val').forEach(inp=>{telas[parseInt(inp.dataset.ti)].precio=parseFloat(inp.value)||0;});
+  renderTelaSel(); calcularExcel();
+  const m=document.getElementById('telas-saved'); m.style.display='block'; setTimeout(()=>m.style.display='none',2000);
+}
+function guardarAccs(){
+  document.querySelectorAll('#accs-edit input.edit-val').forEach(inp=>{accs[parseInt(inp.dataset.ai)].precio=parseFloat(inp.value)||0;});
+  calcularExcel();
+  const m=document.getElementById('accs-saved'); m.style.display='block'; setTimeout(()=>m.style.display='none',2000);
+}
+function guardarExtras(){
+  calcularExcel();
+  const m=document.getElementById('extras-saved'); m.style.display='block'; setTimeout(()=>m.style.display='none',2000);
+}
+
+function calcularExcel(){
+  const ancho=parseFloat(document.getElementById('ancho').value)||0;
+  const alto=parseFloat(document.getElementById('alto').value)||0;
+  const telaKey=document.getElementById('tela_sel').value;
+  if(!telaKey)return;
+  const t=telas.find(x=>x.key===telaKey); if(!t)return;
+  let scRiel=0, scTubo=0;
+  if(!t.tipo||t.tipo==='doble'){
+    const metrosRiel=(ancho*2)+1, metrosTubo=(ancho*2)+2;
+    const pR=panosRiel(ancho), pT=ancho>1.80?pR+1:pR;
+    const metrosTela=(ancho*2)+2, cantArgollas=Math.ceil(metrosTela/1.5)*10;
+    const precioArgollas=cantArgollas*getAcc('argolla');
+    scRiel=metrosRiel*t.precio+pR*10; scTubo=metrosTubo*t.precio+pT*10+precioArgollas;
+  } else if(t.tipo==='medio'){
+    const pR=panosRiel(ancho), pT=ancho>1.80?pR+1:pR;
+    const metrosR=(alto+0.25)*pR, metrosT=(alto+0.25)*pT;
+    scRiel=metrosR*t.precio+pR*10; scTubo=metrosT*t.precio+pT*10+pT*getAcc('argolla')*10;
+  }
+  document.getElementById('sc-riel').textContent=fmt(scRiel);
+  document.getElementById('sc-tubo').textContent=fmt(scTubo);
+  const costoRiel=getAcc('riel_m')*ancho, costoTubo=getAcc('tubo_m')*ancho;
+  const soportes=ancho>2.40?getAcc('soporte_tubo')*3:getAcc('soporte_tubo')*2;
+  const terminales=getAcc('terminal'), soporteRiel=getAcc('soporte_riel');
+  document.getElementById('det-cortina-riel').textContent=fmt(scRiel);
+  document.getElementById('det-cortina-tubo').textContent=fmt(scTubo);
+  document.getElementById('det-riel').textContent=fmt(costoRiel);
+  document.getElementById('det-tubo').textContent=fmt(costoTubo);
+  document.getElementById('det-soporte-riel').textContent=fmt(soporteRiel);
+  document.getElementById('det-soportes').textContent=fmt(soportes);
+  document.getElementById('det-terminales').textContent=fmt(terminales);
+  document.getElementById('det-total-riel').textContent=fmt(scRiel+costoRiel+soporteRiel);
+  document.getElementById('det-total-tubo').textContent=fmt(scTubo+costoTubo+soportes+terminales);
+  const pasaje=parseFloat(document.getElementById('extra-pasaje').value)||0;
+  const instRiel=parseFloat(document.getElementById('extra-inst-riel').value)||0;
+  const instTubo=parseFloat(document.getElementById('extra-inst-tubo').value)||0;
+  const totalInstRiel=scRiel+costoRiel+soporteRiel;
+  const totalInstTubo=scTubo+costoTubo+soportes+terminales;
+  document.getElementById('inst-mano-riel').textContent=fmt(instRiel);
+  document.getElementById('inst-mano-tubo').textContent=fmt(instTubo);
+  document.getElementById('inst-pasaje-riel').textContent=fmt(pasaje);
+  document.getElementById('inst-pasaje-tubo').textContent=fmt(pasaje);
+  document.getElementById('inst-total-riel').textContent=fmt(totalInstRiel+instRiel+pasaje);
+  document.getElementById('inst-total-tubo').textContent=fmt(totalInstTubo+instTubo+pasaje);
+}
+
+// Calculadora
+function calcAbierto(){
+  const medida=parseFloat(document.getElementById('medidaA').value)||0;
+  const tela=parseFloat(document.getElementById('telaA').value)||0;
+  const pliegue=parseFloat(document.getElementById('pliegueA').value)||0;
+  const espacio=parseFloat(document.getElementById('espacioA').value)||0;
+  const resMedida=(medida/2)+10, resTela=tela-resMedida;
+  document.getElementById('resPliegueA').textContent=(pliegue!==0?resTela/pliegue:0).toFixed(1);
+  document.getElementById('resEspacioA').textContent=(espacio!==0?(resMedida-20)/espacio:0).toFixed(1);
+}
+function calcUnLado(){
+  const medida1=parseFloat(document.getElementById('medidaB1').value)||0;
+  const medida2=parseFloat(document.getElementById('medidaB2').value)||0;
+  const tela=parseFloat(document.getElementById('telaB').value)||0;
+  const pliegue=parseFloat(document.getElementById('pliegueB').value)||0;
+  const espacio=parseFloat(document.getElementById('espacioB').value)||0;
+  const resMedida=medida1+medida2, resTela=tela-resMedida;
+  document.getElementById('resPliegueB').textContent=(pliegue!==0?resTela/pliegue:0).toFixed(1);
+  document.getElementById('resEspacioB').textContent=(espacio!==0?(resMedida-20)/espacio:0).toFixed(1);
+}
+['medidaA','telaA','pliegueA','espacioA'].forEach(id=>document.getElementById(id).addEventListener('input',calcAbierto));
+['medidaB1','medidaB2','telaB','pliegueB','espacioB'].forEach(id=>document.getElementById(id).addEventListener('input',calcUnLado));
+
+// Seguridad
+const CLAVE_SECRETA="0052w";
+if(localStorage.getItem('app_acceso_concedido')==='true'){
+  document.getElementById('pantalla-bloqueo').style.display='none';
+}
+function verificarClave(){
+  const v=document.getElementById('input-password').value;
+  const e=document.getElementById('error-password');
+  if(v===CLAVE_SECRETA){
+    localStorage.setItem('app_acceso_concedido','true');
+    document.getElementById('pantalla-bloqueo').style.display='none';
+  } else {
+    e.style.display='block';
+    document.getElementById('input-password').value='';
+  }
+}
+document.getElementById('input-password').addEventListener('keydown',e=>{if(e.key==='Enter')verificarClave();});
+
+// Init
+renderTelaSel(); renderTelasEdit(); renderAccsEdit(); calcularExcel(); calcAbierto(); calcUnLado();
+
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js').catch(()=>{}); }
+</script>
+</body>
+</html>
